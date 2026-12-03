@@ -227,7 +227,7 @@ $('fDeriv').onsubmit = async ev => {
 const CAT_AVISO = { incorrecto:'Algo no es correcto', no_entiendo:'No lo entiendo', incompleto:'Falta información', fuente:'Dudo de la fuente', otro:'Otro motivo' };
 const EST_AVISO = { nuevo:'enviado, pendiente de revisar', revisado:'revisado por el equipo', corregido:'revisado y corregido', descartado:'revisado' };
 async function pintarHistorial() {
-  const { data, error } = await sb.from('caps_historial').select('id, pregunta, respuesta, created_at').order('created_at', { ascending: false }).limit(100);
+  const { data, error } = await sb.from('caps_historial').select('id, pregunta, respuesta, created_at, conceptos').order('created_at', { ascending: false }).limit(100);
   const h = $('hist');
   if (error) { h.innerHTML = '<p class="err">No se pudo cargar el historial.</p>'; return; }
   const { data: avs } = await sb.from('caps_avisos').select('historial_id, estado, respuesta_equipo, creado').eq('origen', 'respuesta').order('creado', { ascending: false });
@@ -235,7 +235,9 @@ async function pintarHistorial() {
   $('bBorrarTodo').disabled = !data.length;
   h.innerHTML = data.length ? data.map(r => {
     const av = avisoDe[r.id];
+    const ics = (r.conceptos || []).filter(c => /^ICS2026:\d+$/.test(c)).map(c => c.split(':')[1]);
     return `<div class="msg"><div class="q">${esc(r.pregunta)}</div><div class="a">${esc(limpia(r.respuesta))}</div>
+    ${ics.length ? `<div class="meta">Evidencia consultada: <a href="https://doi.org/10.1016/j.neubiorev.2026.107083" target="_blank" rel="noopener">Consenso Internacional sobre el TDAH, World Federation of ADHD, 2026</a> (ítems ${esc(ics.join(', '))})</div>` : ''}
     <div class="row meta"><span>${esc(fecha(r.created_at))} · respuesta de CAPS Digital (IA)</span><span class="sp"></span><button class="sm" data-av="${r.id}">¿Algo no es correcto o no se entiende?</button><button class="sm" data-del="${r.id}">Borrar</button></div>
     ${av ? `<div class="meta" style="color:var(--teal)">Tu aviso: ${esc(EST_AVISO[av.estado] || av.estado)}${av.respuesta_equipo ? ' · Respuesta del equipo: ' + esc(av.respuesta_equipo) : ''}</div>` : ''}
     <div class="oculto" id="fav${r.id}" style="margin-top:8px;padding:12px;border:1px dashed var(--border);border-radius:10px">
@@ -296,10 +298,10 @@ $('fPreg').onsubmit = async ev => {
   if (error) { m.className = 'err'; m.textContent = ERR[error] || 'Ha ocurrido un error.'; pintarEstado(); return; }
   m.className = 'ok'; m.textContent = data.incompleta ? 'Respuesta recibida, pero incompleta (se alcanzó el límite de longitud).' : 'Respuesta guardada en tu historial.';
   if (Array.isArray(data.fuentes) && data.fuentes.length) {
-    m.append(document.createElement('br'), 'Para saber más (MedlinePlus en español, NLM): ');
+    m.append(document.createElement('br'), 'Para saber más: ');
     data.fuentes.forEach((x, i) => {
       if (!/^https:\/\//.test(x.url)) return;
-      const l = document.createElement('a'); l.href = x.url; l.target = '_blank'; l.rel = 'noopener'; l.textContent = x.titulo;
+      const l = document.createElement('a'); l.href = x.url; l.target = '_blank'; l.rel = 'noopener'; l.textContent = x.titulo + (/medlineplus\.gov/.test(x.url) ? ' (MedlinePlus en español, NLM)' : '');
       if (i) m.append(' · '); m.append(l);
     });
   }
