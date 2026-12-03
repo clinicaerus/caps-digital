@@ -834,10 +834,10 @@ footer {
           const f = document.createElement('div');
           f.className = 'caps-msg caps-bot caps-fuentes';
           f.style.cssText = 'font-size:12px;opacity:.85;padding-top:6px;padding-bottom:6px';
-          f.append('Para saber más (MedlinePlus en español, NLM): ');
+          f.append('Para saber más: ');
           data.fuentes.forEach((x, i) => {
             if (!/^https:\/\//.test(x.url)) return;
-            const a = document.createElement('a'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = x.titulo;
+            const a = document.createElement('a'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = x.titulo + (/medlineplus\.gov/.test(x.url) ? ' (MedlinePlus en español, NLM)' : '');
             if (i) f.append(' · '); f.append(a);
           });
           document.getElementById('caps-messages').appendChild(f);
