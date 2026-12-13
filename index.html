@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>CAPS Digital — UNIMED Consulting</title>
+<title>CAPS Digital — Tu salud, entendida como una persona íntegra</title>
+<meta name="description" content="CAPS Digital, de UNIMED Consulting: orientación en salud desde las 8 dimensiones de la persona, con fuentes clínicas verificables. Gratis y sin registro.">
+<meta property="og:title" content="CAPS Digital — Tu salud, entendida como una persona íntegra">
+<meta property="og:description" content="Orientación en salud desde las 8 dimensiones de la persona, con fuentes verificables. Gratis y sin registro. En castellano, català, English y svenska.">
+<meta property="og:url" content="https://caps.unimed-consulting.es/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
 <style>
 :root {
@@ -399,83 +405,193 @@ footer {
   .dims-grid { grid-template-columns: 1fr; }
   footer { flex-direction: column; gap: 0.5rem; text-align: center; }
 }
+/* ── PORTADA HOLOMED (dic 2026) ── */
+.h-urgencia{background:var(--gold);color:var(--ink);font-size:.82rem;font-weight:500;text-align:center;padding:.55rem 1rem;position:relative;z-index:101}
+body{padding-top:0}
+nav{position:sticky}
+.h-hero{background:var(--ink);padding:4.5rem 4rem 5.5rem}
+.h-hero-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:3.5rem;align-items:center}
+.h-hero-txt{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:1.4rem}
+.h-tag,.h-eti{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.h-tag{color:#6FD1C0}.h-eti{color:var(--teal)}
+.h-h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(2.6rem,5vw,4.4rem);line-height:1.05;margin:0}
+.h-h1 em{color:#E6CF8E}
+.h-sub{font-size:1.1rem;line-height:1.65;color:#C3CED4;max-width:560px;font-weight:300}
+.h-pregunta{background:#fff;border-radius:14px;padding:1rem 1rem .75rem;max-width:600px;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.h-pregunta label{display:block;font-size:.75rem;color:#5E6A72;margin-bottom:.25rem}
+.h-pregunta-fila{display:flex;align-items:center;gap:.75rem}
+.h-pregunta input{flex:1 1 auto;min-width:0;border:0;outline:none;font:inherit;font-size:1.1rem;color:var(--ink);padding:.6rem 0;background:transparent}
+.h-pregunta button{flex:0 0 auto;min-height:44px;padding:0 1.25rem;border:0;border-radius:10px;background:var(--teal);color:#fff;font:inherit;font-weight:500;cursor:pointer}
+.h-pregunta button:hover{background:var(--teal-light)}
+.h-chips{display:flex;flex-wrap:wrap;gap:.6rem;max-width:640px}
+.h-chips button{font:inherit;font-size:.88rem;padding:.6rem .9rem;min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#E3E9EC;cursor:pointer;text-align:left}
+.h-chips button:hover{border-color:#6FD1C0;color:#fff}
+.h-nota{font-size:.8rem;color:#A9B7BF;margin:0}
+.h-rueda-col{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.h-rueda{position:relative;width:500px;max-width:100%;aspect-ratio:1/1}
+.h-rueda svg{position:absolute;inset:0;width:100%;height:100%}
+.h-centro{position:absolute;inset:37%;border-radius:50%;background:radial-gradient(circle,rgba(155,140,255,.55),rgba(155,140,255,.05) 70%);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,3.2vw,1.65rem);line-height:1.05;color:var(--cream)}
+.h-nodo{position:absolute;transform:translate(-50%,-27px);display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:#EEF1FF}
+.h-nodo .h-disco{width:54px;height:54px;box-sizing:border-box;border-radius:50%;border:2px solid rgb(var(--c));background:rgba(var(--c),.18);box-shadow:0 0 14px rgba(var(--c),.3);display:flex;align-items:center;justify-content:center;font-size:1.3rem;transition:all .2s}
+.h-nodo .h-nombre{font-size:.8rem;font-weight:500;white-space:nowrap}
+.h-nodo[aria-pressed="true"] .h-disco{border-width:3px;background:rgba(var(--c),.35);box-shadow:0 0 30px rgba(var(--c),.7)}
+.h-nodo:focus-visible .h-disco{outline:2px solid #fff;outline-offset:3px}
+.h-panel{width:500px;max-width:100%;box-sizing:border-box;padding:1.2rem 1.35rem;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.h-panel-cab{display:flex;align-items:center;gap:.6rem;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:#C3CED4}
+.h-panel-punto{width:12px;height:12px;border-radius:50%}
+.h-panel-nombre{font-family:'Cormorant Garamond',serif;font-size:1.9rem;margin-top:.3rem}
+.h-panel p{margin:.3rem 0 .9rem;font-size:.95rem;line-height:1.6;color:#C3CED4}
+.h-panel button{font:inherit;font-size:.88rem;padding:.6rem .9rem;min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:transparent;color:var(--cream);cursor:pointer;text-align:left}
+.h-panel button:hover{border-color:#E6CF8E}
+.h-sec{padding:5.5rem 4rem;background:var(--cream);color:var(--ink);border-top:1px solid #E2DCD0}
+.h-blanco{background:#fff}
+.h-ancho{max-width:1180px;margin:0 auto}
+.h-dos{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:3rem;align-items:flex-start}
+.h-dos-a{flex:1 1 320px}
+.h-h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(2rem,3.4vw,2.9rem);line-height:1.1;margin:.8rem 0 0}
+.h-h2 em{color:var(--teal)}
+.h-p{margin-top:1.1rem;font-size:1rem;line-height:1.65;color:#4A5860}
+.h-ejemplo{flex:2 1 560px;min-width:0;background:#fff;border:1px solid #E2DCD0;border-radius:16px;overflow:hidden}
+.h-ejemplo-cab{padding:1.1rem 1.5rem;background:#F2EEE6;border-bottom:1px solid #E2DCD0;display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap;align-items:center;font-weight:500}
+.h-ilustrativo{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#6B5414;font-weight:400}
+.h-ejemplo-cuerpo{padding:1.5rem;display:flex;flex-direction:column;gap:1.25rem}
+.h-ejemplo-cuerpo>p{line-height:1.7;color:#22323C}
+.h-dims{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.h-dims span{font-size:.75rem;padding:.3rem .65rem;border-radius:999px;background:#EAF3F1;color:#0A5E53}
+.h-dims .h-dims-l{background:none;color:#5E6A72;padding-left:0}
+.h-cajas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.h-cajas>div{border:1px solid #E2DCD0;border-radius:10px;padding:.9rem 1rem;font-size:.9rem;line-height:1.5}
+.h-caja-t{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#6B5414;margin-bottom:.35rem}
+.h-caja-n{font-size:.75rem;color:#5E6A72;margin-top:.25rem}
+.h-btn-osc{align-self:flex-start;font:inherit;font-size:.9rem;font-weight:500;padding:.7rem 1rem;min-height:44px;border-radius:10px;background:var(--ink);color:var(--cream);border:0;cursor:pointer}
+.h-tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;margin-top:3rem}
+.h-tres h3{margin:1rem 0 .5rem;font-size:1.3rem;font-weight:500}
+.h-tres p{font-size:1rem;line-height:1.65;color:#4A5860}
+.h-persona{flex:1 1 460px;display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;background:#fff;border:1px solid #E2DCD0;padding:1.75rem}
+.h-foto{width:120px;height:120px;border-radius:50%;background:#E7EEEC;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--teal)}
+.h-persona-n{font-size:1.25rem;font-weight:500}
+.h-persona-d{font-size:.95rem;color:#4A5860;margin-top:.4rem;line-height:1.55}
+.h-persona-l{display:inline-block;margin-top:1rem;font-size:.9rem;font-weight:500;color:var(--teal)}
+footer{flex-direction:column;align-items:center;text-align:center;gap:.5rem}
+@media (max-width:900px){nav .nav-links{display:flex;gap:0}nav .nav-links li:not(:last-child){display:none}}
+@media (max-width:900px){.h-hero{padding:3rem 1.5rem 4rem}.h-sec{padding:4rem 1.5rem}.h-nodo .h-disco{width:42px;height:42px;font-size:1rem}.h-nodo{transform:translate(-50%,-21px)}.h-nodo .h-nombre{font-size:.7rem}}
 </style>
 </head>
 <body>
+<!-- AVISO URGENCIAS -->
+<div class="h-urgencia">Si es una urgencia, llama al 112. CAPS Digital no atiende emergencias.</div>
 <!-- NAV -->
 <nav>
   <a class="nav-logo" href="#"><span>CAPS</span> Digital · UNIMED</a>
   <ul class="nav-links">
-    <li><a href="#about">Qué es</a></li>
-    <li><a href="#services">Servicios</a></li>
-    <li><a href="#diferencia">Diferencia</a></li>
-    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#ejemplo">Así responde</a></li>
+    <li><a href="#distinto">Por qué es distinto</a></li>
+    <li><a href="#quien">Quién está detrás</a></li>
+    <li><a href="#services">Planes</a></li>
     <li><a href="/avanzado/">Entrar</a></li>
   </ul>
-  <a class="nav-cta" href="#contacto">Hablar con CAPS Digital</a>
+  <a class="nav-cta" href="#" onclick="event.preventDefault(); abrirChat();">Hablar con CAPS Digital</a>
 </nav>
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-grid"></div>
-  <div class="hero-content">
-    <div class="hero-tag">UNIMED Consulting · Barcelona</div>
-    <h1>Tu agente de salud<br /><em>integral</em> disponible<br />24 horas</h1>
-    <p class="hero-sub">
-      Orientación en salud desde el enfoque de la Holomedicina.<br>
-      Porque eres mucho más que un síntoma — eres un sistema vivo<br>
-      de ocho dimensiones que merecen ser comprendidas.
-    </p>
-    <div class="hero-actions">
-      <a href="#" class="btn-primary" onclick="event.preventDefault(); abrirChat();">Pregunta ahora, es gratis →</a>
-      <a href="#services" class="btn-secondary">Ver planes</a>
+<section class="h-hero">
+  <div class="h-hero-in">
+    <div class="h-hero-txt">
+      <div class="h-tag">Agente epistémico de salud · Holomedicina</div>
+      <h1 class="h-h1">Tu salud, entendida como lo que eres: <em>una persona íntegra.</em></h1>
+      <p class="h-sub">CAPS Digital te orienta desde las ocho dimensiones de tu vida y te enseña en qué se basa cada respuesta. En castellano, català, English o svenska.</p>
+      <form class="h-pregunta" onsubmit="event.preventDefault(); preguntarCAPS(document.getElementById('h-pregunta-input').value);">
+        <label for="h-pregunta-input">¿Qué te preocupa hoy?</label>
+        <div class="h-pregunta-fila">
+          <input id="h-pregunta-input" type="text" maxlength="800" placeholder="Escribe tu pregunta, con tus palabras…" autocomplete="off">
+          <button type="submit">Preguntar</button>
+        </div>
+      </form>
+      <div class="h-chips">
+        <button type="button" onclick="preguntarCAPS(this.textContent)">¿Para qué sirve una analítica de hemoglobina glicada?</button>
+        <button type="button" onclick="preguntarCAPS(this.textContent)">Duermo mal desde hace semanas, ¿qué puede influir?</button>
+        <button type="button" onclick="preguntarCAPS(this.textContent)">¿Qué preguntas llevo a mi médico por un cansancio que no se va?</button>
+      </div>
+      <p class="h-nota">Gratis y sin registro · Funciona con inteligencia artificial · No diagnostica ni prescribe</p>
     </div>
-  </div>
-  <div class="hero-orb">
-    <span class="orb-text">HOLOMEDICINA · UNIMED · CAPS DIGITAL · APS ·</span>
+    <div class="h-rueda-col">
+      <div class="h-rueda" id="h-rueda">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(238,241,255,0.10)" stroke-width="0.3"></circle>
+          <polygon points="50,14 75.5,24.5 86,50 75.5,75.5 50,86 24.5,75.5 14,50 24.5,24.5" fill="none" stroke="rgba(238,241,255,0.08)" stroke-width="0.3"></polygon>
+          <path id="h-lineas" d="" stroke-width="0.4" fill="none"></path>
+          <circle id="h-halo" cx="50" cy="50" r="10" fill="none" stroke-width="0.3"></circle>
+        </svg>
+        <div class="h-centro"><span>Persona<br><em>íntegra</em></span></div>
+      </div>
+      <div class="h-panel" aria-live="polite">
+        <div class="h-panel-cab"><span class="h-panel-punto" id="h-panel-punto"></span>Dimensión</div>
+        <div class="h-panel-nombre" id="h-panel-nombre"></div>
+        <p id="h-panel-def"></p>
+        <button type="button" id="h-panel-q" onclick="preguntarCAPS(this.dataset.q)"></button>
+      </div>
+      <p class="h-nota">Pulsa una dimensión para ver qué mira CAPS en ella</p>
+    </div>
   </div>
 </section>
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="about-inner">
-    <div class="about-text">
-      <div class="section-tag">Qué es CAPS Digital</div>
-      <h2>No es un chatbot.<br />Es un <em>agente epistémico</em><br />de salud.</h2>
-      <p style="border-left:3px solid var(--gold);padding-left:1rem;font-style:italic;">
-        CAPS Digital usa inteligencia artificial, pero no responde de memoria: cada orientación
-        se apoya en ontologías clínicas y fuentes verificables que te muestra. Un profesional de
-        UNIMED revisa los avisos que nos envíes sobre las respuestas y atiende las consultas que
-        decidas derivarnos.
-      </p>
-      <p>
-        CAPS Digital es el agente digital de orientación en Atención Primaria de Salud
-        de UNIMED Consulting. Nace del modelo HoloMed, que comprende la salud como un
-        sistema dinámico y complejo donde ninguna dimensión de la persona puede ignorarse.
-      </p>
-      <p>
-        Razona con las mismas ontologías clínicas que usan los profesionales de salud
-        en todo el mundo — CIE-11 de la OMS, LOINC, HPO, Orphanet y MHMO — y actúa como puente entre el
-        conocimiento biomédico estructurado y tú, en lenguaje humano y accesible.
-      </p>
-      <p>
-        Su misión es acompañarte, informarte y orientarte. Y cuando lo necesites,
-        conectarte con el profesional de UNIMED.
-      </p>
-      <div class="about-quote">
-        <p>"La salud no es un dato. Es un sistema vivo. Y mereces ser comprendido/a como tal."</p>
-        <cite>CAPS Digital · UNIMED Consulting</cite>
+<!-- ASÍ RESPONDE -->
+<section class="h-sec" id="ejemplo">
+  <div class="h-dos">
+    <div class="h-dos-a">
+      <div class="h-eti">Así responde CAPS</div>
+      <h2 class="h-h2">Lenguaje claro por delante. <em>El fundamento, a la vista.</em></h2>
+      <p class="h-p">Cada respuesta te dice qué dimensiones de tu vida toca, qué conceptos clínicos usa y de dónde sale la información. Así puedes comprobarla o llevarla a tu médico.</p>
+    </div>
+    <div class="h-ejemplo">
+      <div class="h-ejemplo-cab"><span>«Duermo mal desde hace semanas, ¿qué puede influir?»</span><span class="h-ilustrativo">Ejemplo ilustrativo</span></div>
+      <div class="h-ejemplo-cuerpo">
+        <p>El sueño puede alterarse por motivos muy distintos: horarios irregulares, preocupaciones o estrés, cafeína o alcohol por la tarde, pantallas antes de dormir, dolor, algunos medicamentos y ciertas condiciones de salud. Si dura varias semanas o afecta a tu día, conviene comentarlo con tu médico.</p>
+        <div class="h-dims"><span class="h-dims-l">Dimensiones:</span><span>Biológica</span><span>Psicológica</span><span>Social</span><span>Económica</span></div>
+        <div class="h-cajas">
+          <div><div class="h-caja-t">Concepto de referencia</div><div>Insomnio crónico · <code>CIE-11 7A00</code></div><div class="h-caja-n">Para orientarte, no es un diagnóstico</div></div>
+          <div><div class="h-caja-t">Fuentes</div><div>MedlinePlus — Insomnio<br>OMS — CIE-11</div></div>
+        </div>
+        <button type="button" class="h-btn-osc" onclick="preguntarCAPS(this.dataset.q)" data-q="Duermo mal desde hace semanas, ¿qué puede influir?">Hacer esta pregunta a CAPS →</button>
       </div>
     </div>
-    <div>
-      <div class="section-tag" style="margin-bottom:1.2rem">Las 8 Dimensiones HoloMed</div>
-      <div class="dims-grid">
-        <div class="dim-card"><div class="dim-icon">🧬</div><div class="dim-name">Biológica</div><div class="dim-q">¿Qué pasa en tu cuerpo?</div></div>
-        <div class="dim-card"><div class="dim-icon">🧠</div><div class="dim-name">Psicológica</div><div class="dim-q">¿Cómo estás emocionalmente?</div></div>
-        <div class="dim-card"><div class="dim-icon">👥</div><div class="dim-name">Social</div><div class="dim-q">¿Cómo es tu entorno?</div></div>
-        <div class="dim-card"><div class="dim-icon">🌍</div><div class="dim-name">Cultural</div><div class="dim-q">¿Qué influencias culturales hay?</div></div>
-        <div class="dim-card"><div class="dim-icon">💶</div><div class="dim-name">Económica</div><div class="dim-q">¿Tienes acceso a recursos?</div></div>
-        <div class="dim-card"><div class="dim-icon">⚖️</div><div class="dim-name">Política</div><div class="dim-q">¿Qué barreras sistémicas existen?</div></div>
-        <div class="dim-card"><div class="dim-icon">🤝</div><div class="dim-name">Ética</div><div class="dim-q">¿Cuáles son tus valores?</div></div>
-        <div class="dim-card"><div class="dim-icon">✨</div><div class="dim-name">Espiritual</div><div class="dim-q">¿Qué sentido das a tu situación?</div></div>
+  </div>
+</section>
+<!-- POR QUÉ ES DISTINTO -->
+<section class="h-sec h-blanco" id="distinto">
+  <div class="h-ancho">
+    <h2 class="h-h2">Otros buscan síntomas. <em>CAPS comprende personas.</em></h2>
+    <div class="h-tres">
+      <div>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0A7E6E" stroke-width="1.5" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke-dasharray="3 3"></circle><circle cx="20" cy="20" r="8"></circle></svg>
+        <h3>Te mira de forma íntegra</h3>
+        <p>No reduce tu salud a un síntoma. Tiene en cuenta tu cuerpo, tus emociones, tu entorno, tus recursos y lo que da sentido a tu situación.</p>
+      </div>
+      <div>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0A7E6E" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="28" height="28" rx="3"></rect><path d="M12 14h16M12 20h16M12 26h10"></path></svg>
+        <h3>Te enseña en qué se basa</h3>
+        <p>Se apoya en la CIE-11 de la OMS, LOINC, SNOMED CT, CIMA de la AEMPS, MedlinePlus y la ontología HoloMed, y te lo muestra en cada respuesta.</p>
+      </div>
+      <div>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0A7E6E" stroke-width="1.5" aria-hidden="true"><circle cx="20" cy="14" r="6"></circle><path d="M8 34c1.5-7 6.5-10 12-10s10.5 3 12 10"></path></svg>
+        <h3>Hay una persona detrás</h3>
+        <p>Cuando lo necesites, puedes derivar tu consulta a un profesional de UNIMED, en tu idioma y con tu historia ya ordenada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- QUIÉN ESTÁ DETRÁS -->
+<section class="h-sec" id="quien">
+  <div class="h-dos">
+    <div class="h-dos-a">
+      <div class="h-eti">Quién está detrás</div>
+      <h2 class="h-h2">Una persona con nombre, credenciales y responsabilidad.</h2>
+      <p class="h-p">CAPS Digital nace del modelo HoloMed. Un profesional revisa los avisos que nos envíes sobre las respuestas y atiende las consultas que decidas derivarnos.</p>
+    </div>
+    <div class="h-persona">
+      <div class="h-foto" aria-hidden="true">SC</div>
+      <div>
+        <div class="h-persona-n">Samuel Carmona Aguirre, MSc</div>
+        <div class="h-persona-d">Científico Biomédico Clínico · licencia Socialstyrelsen (Suecia)<br>Creador de la Holomedicina · ORCID <a href="https://orcid.org/0000-0003-3371-853X" target="_blank" rel="noopener">0000-0003-3371-853X</a></div>
+        <a href="#services" class="h-persona-l">Sesión de 45 min con el consultor · 60 € →</a>
       </div>
     </div>
   </div>
@@ -555,38 +671,6 @@ footer {
     <p style="margin-top:1.2rem;font-size:0.9rem;font-weight:500;color:#b42318;">Si es una urgencia, llama al 112. CAPS Digital no atiende emergencias.</p>
   </div>
 </section>
-<!-- DIFFERENTIATOR -->
-<section class="diff" id="diferencia">
-  <div class="diff-inner">
-    <div class="section-tag" style="text-align:center">¿Por qué CAPS Digital es diferente?</div>
-    <div class="big-quote">
-      "Mientras otros bots buscan síntomas,<br />
-      CAPS Digital comprende <em>personas</em>."
-    </div>
-    <div class="diff-pillars">
-      <div class="pillar">
-        <div class="pillar-num">01</div>
-        <h4>Epistémico</h4>
-        <p>Razona con ontologías clínicas reales usadas por médicos en todo el mundo.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-num">02</div>
-        <h4>Integral</h4>
-        <p>Nunca reduce tu salud a un síntoma. Ve las 8 dimensiones de tu ser.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-num">03</div>
-        <h4>Humano</h4>
-        <p>No reemplaza al médico. Te prepara para él. Y te conecta con UNIMED.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-num">04</div>
-        <h4>Científico</h4>
-        <p>Fundamentado en CIE-11, LOINC, protocolos OMS y el marco HoloMed.</p>
-      </div>
-    </div>
-  </div>
-</section>
 <!-- CONTACT -->
 <section class="contact" id="contacto">
   <div class="contact-inner">
@@ -642,13 +726,13 @@ footer {
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    background: #6C5CE7;
+    background: #0a7e6e;
     color: white;
     border: none;
     font-size: 24px;
     cursor: pointer;
     z-index: 9999;
-    box-shadow: 0 4px 16px rgba(108,92,231,0.4);
+    box-shadow: 0 4px 16px rgba(10,126,110,0.4);
     transition: transform 0.2s;
     display: flex;
     align-items: center;
@@ -670,7 +754,7 @@ footer {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
   #caps-header {
-    background: #6C5CE7;
+    background: #0a7e6e;
     color: white;
     padding: 16px;
     font-weight: 600;
@@ -702,7 +786,7 @@ footer {
     line-height: 1.5;
   }
   .caps-user {
-    background: #6C5CE7;
+    background: #0a7e6e;
     color: white;
     margin-left: auto;
     border-bottom-right-radius: 4px;
@@ -727,9 +811,9 @@ footer {
     font-size: 14px;
     outline: none;
   }
-  #caps-input:focus { border-color: #6C5CE7; }
+  #caps-input:focus { border-color: #0a7e6e; }
   #caps-send {
-    background: #6C5CE7;
+    background: #0a7e6e;
     color: white;
     border: none;
     border-radius: 50%;
@@ -750,9 +834,9 @@ footer {
   .caps-ejemplos button {
     text-align: left; font: inherit; font-size: 0.82em; line-height: 1.35;
     padding: 7px 10px; border-radius: 10px; cursor: pointer;
-    border: 1px solid rgba(108,92,231,0.45); background: #f6f4ff; color: #4b3fc4;
+    border: 1px solid rgba(10,126,110,0.45); background: #eef7f5; color: #0a5e53;
   }
-  .caps-ejemplos button:hover { background: #ebe7ff; }
+  .caps-ejemplos button:hover { background: #dff0ec; }
 </style>
 <button id="caps-bubble" onclick="toggleChat()">💬</button>
 <div id="caps-chat">
@@ -851,6 +935,58 @@ footer {
       addMsg('Lo siento, estoy teniendo dificultades. Contacta con UNIMED en salud@unimed-consulting.es', false);
     }
   }
+</script>
+<script>
+  // Portada HoloMed: pregunta central y rueda de las 8 dimensiones
+  function preguntarCAPS(texto) {
+    texto = (texto || '').trim();
+    abrirChat();
+    if (!texto) return;
+    document.getElementById('caps-input').value = texto;
+    sendMsg();
+  }
+  (function () {
+    const D = [
+      ['Biológica', '255,122,168', 50, 14, '🫀', 'Tu cuerpo: sueño, alimentación, movimiento, energía, analíticas y medicamentos.', '¿Qué significa tener el hierro bajo?'],
+      ['Psicológica', '155,140,255', 75.5, 24.5, '🧠', 'Cómo piensas y sientes: emociones, estrés, atención y memoria.', '¿Cómo influye el estrés en mi salud?'],
+      ['Social', '94,230,208', 86, 50, '🤝', 'Tus vínculos: familia, amistades, trabajo, apoyo o soledad.', '¿Cómo afecta la soledad a la salud?'],
+      ['Cultural', '255,182,92', 75.5, 75.5, '📚', 'Lo que has aprendido y crees sobre la salud, tu idioma y tus costumbres.', '¿Qué hay de cierto en los remedios caseros para el resfriado?'],
+      ['Política', '110,139,255', 50, 86, '🏛️', 'Tus derechos y tu acceso al sistema sanitario: citas, bajas, ajustes razonables.', '¿Qué derechos tengo si estoy de baja?'],
+      ['Económica', '127,224,138', 24.5, 75.5, '🪙', 'Tus recursos: tiempo, dinero, poder pagar un tratamiento o comer bien.', '¿Cómo comer sano con poco presupuesto?'],
+      ['Ética', '255,209,102', 14, 50, '⚖️', 'Tus valores y decisiones: qué es importante para ti al elegir.', '¿Cómo decidir entre dos opciones de tratamiento?'],
+      ['Espiritual', '227,217,255', 24.5, 24.5, '✨', 'El sentido que das a lo que vives: propósito, conexión, esperanza.', '¿Cómo afrontar un diagnóstico difícil?']
+    ];
+    const rueda = document.getElementById('h-rueda');
+    if (!rueda) return;
+    const botones = D.map(function (d, i) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'h-nodo';
+      b.style.left = d[2] + '%'; b.style.top = d[3] + '%';
+      b.style.setProperty('--c', d[1]);
+      b.setAttribute('aria-label', 'Dimensión ' + d[0]);
+      const disco = document.createElement('span'); disco.className = 'h-disco'; disco.setAttribute('aria-hidden', 'true'); disco.textContent = d[4];
+      const nombre = document.createElement('span'); nombre.className = 'h-nombre'; nombre.textContent = d[0];
+      b.append(disco, nombre);
+      b.addEventListener('click', function () { elegir(i); });
+      rueda.appendChild(b);
+      return b;
+    });
+    function elegir(i) {
+      const S = D[i];
+      botones.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+      document.getElementById('h-lineas').setAttribute('d', D.filter(function (_, j) { return j !== i; }).map(function (d) { return 'M' + S[2] + ' ' + S[3] + ' L' + d[2] + ' ' + d[3]; }).join(' '));
+      document.getElementById('h-lineas').setAttribute('stroke', 'rgba(' + S[1] + ',0.55)');
+      const halo = document.getElementById('h-halo');
+      halo.setAttribute('cx', S[2]); halo.setAttribute('cy', S[3]); halo.setAttribute('stroke', 'rgba(' + S[1] + ',0.4)');
+      document.getElementById('h-panel-punto').style.background = 'rgb(' + S[1] + ')';
+      document.getElementById('h-panel-nombre').textContent = S[0];
+      document.getElementById('h-panel-def').textContent = S[5];
+      const q = document.getElementById('h-panel-q');
+      q.dataset.q = S[6];
+      q.textContent = 'Pregunta de ejemplo: «' + S[6] + '» →';
+    }
+    elegir(1);
+  })();
 </script>
 </body>
 </html>
