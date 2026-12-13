@@ -442,8 +442,9 @@ footer {
       <h2>No es un chatbot.<br />Es un <em>agente epistémico</em><br />de salud.</h2>
       <p style="border-left:3px solid var(--gold);padding-left:1rem;font-style:italic;">
         CAPS Digital usa inteligencia artificial, pero no responde de memoria: cada orientación
-        se apoya en ontologías clínicas y fuentes verificables que te muestra, y detrás hay un
-        profesional sanitario que revisa.
+        se apoya en ontologías clínicas y fuentes verificables que te muestra. Un profesional de
+        UNIMED revisa los avisos que nos envíes sobre las respuestas y atiende las consultas que
+        decidas derivarnos.
       </p>
       <p>
         CAPS Digital es el agente digital de orientación en Atención Primaria de Salud
@@ -457,7 +458,7 @@ footer {
       </p>
       <p>
         Su misión es acompañarte, informarte y orientarte. Y cuando lo necesites,
-        conectarte con el equipo clínico especializado de UNIMED.
+        conectarte con el profesional de UNIMED.
       </p>
       <div class="about-quote">
         <p>"La salud no es un dato. Es un sistema vivo. Y mereces ser comprendido/a como tal."</p>
@@ -528,20 +529,19 @@ footer {
       </script>
       <p style="margin-top:0.9rem;font-size:0.8rem;"><a href="/avanzado/" style="color:inherit;">¿Ya tienes el Plan Avanzado o eres fundador/a? Entra aquí →</a></p>
     </div>
-    <!-- TELEMEDICINA -->
+    <!-- SESIÓN CON EL CONSULTOR -->
     <div class="tier tier-tele">
-      <div class="tier-badge">🏥 Clínico</div>
-      <h3>Telemedicina</h3>
-      <div class="tier-price">€60 por sesión · Acceso inmediato</div>
+      <div class="tier-badge">👤 Profesional</div>
+      <h3>Sesión con el consultor</h3>
+      <div class="tier-price">€60 por sesión · 45 minutos · Según disponibilidad</div>
       <ul class="tier-features">
-        <li>Consulta con especialista UNIMED</li>
-        <li>CAPS Digital prepara tu resumen clínico HoloMed previo, codificado con CIE-11 y SNOMED CT</li>
-        <li>Videoconsulta en castellano</li>
-        <li>Informes escritos en castellano, catalán, inglés o sueco</li>
-        <li>Seguimiento post-consulta con el agente</li>
-        <li>Historial integrado en UNIMED</li>
+        <li>Videollamada con Samuel Carmona Aguirre, MSc · Científico Biomédico Clínico (licencia Socialstyrelsen, Suecia)</li>
+        <li>Asesoramiento y orientación: no incluye diagnóstico ni prescripción</li>
+        <li>Con tu autorización, CAPS Digital ordena antes tu caso en las 8 dimensiones HoloMed, codificado con CIE-11 y SNOMED CT</li>
+        <li>Sesión en castellano · informe escrito en castellano, catalán, inglés o sueco, en 3 días laborables</li>
+        <li>30 días de seguimiento con CAPS Digital tras la sesión</li>
       </ul>
-      <a href="https://cal.com/samuel-carmona-c8fagj/telemedicina-caps" target="_blank" style="display:inline-block;margin-top:1.5rem;padding:0.8rem 1.8rem;background:#7c3aed;color:#ffffff;text-decoration:none;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Agendar consulta →</a>
+      <a href="https://cal.com/samuel-carmona-c8fagj/telemedicina-caps" target="_blank" style="display:inline-block;margin-top:1.5rem;padding:0.8rem 1.8rem;background:#7c3aed;color:#ffffff;text-decoration:none;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Reservar sesión →</a>
     </div>
   </div>
   <div class="limits-box">
@@ -552,6 +552,7 @@ footer {
       <div class="limit-item">No interpreta resultados individuales de exámenes</div>
       <div class="limit-item">No sustituye la consulta médica profesional</div>
     </div>
+    <p style="margin-top:1.2rem;font-size:0.9rem;font-weight:500;color:#b42318;">Si es una urgencia, llama al 112. CAPS Digital no atiende emergencias.</p>
   </div>
 </section>
 <!-- DIFFERENTIATOR -->
@@ -600,7 +601,7 @@ footer {
       <ul class="contact-details">
         <li><strong>Centro</strong> UNIMED Consulting · Centro de Desarrollo e Innovación Médica</li>
         <li><strong>Dirección</strong> Barcelona, España</li>
-        <li><strong>Email</strong> info@unimed-consulting.es</li>
+        <li><strong>Email</strong> salud@unimed-consulting.es</li>
         <li><strong>Web</strong> unimed-consulting.es</li>
         <li><strong>Teléfono</strong> +34 673 815 148</li>
       </ul>
@@ -761,7 +762,7 @@ footer {
   </div>
   <div id="caps-messages">
     <div class="caps-msg caps-bot">
-      Hola. Soy <b>CAPS Digital</b>, el agente digital de orientación en Atención Primaria de Salud de UNIMED Consulting. Nazco del modelo HoloMed, que comprende la salud como un sistema dinámico y complejo donde ninguna dimensión de la persona puede ignorarse. Funciono con inteligencia artificial.<br><br>
+      Hola. Soy <b>CAPS Digital</b>, el agente digital de orientación en Atención Primaria de Salud de UNIMED Consulting. Nazco del modelo HoloMed, que comprende la salud como un sistema dinámico y complejo donde ninguna dimensión de la persona puede ignorarse. Funciono con inteligencia artificial.<br><br><b>Si es una urgencia, llama al 112.</b><br><br>
       No soy un chatbot: soy un <b>agente epistémico de salud</b>. Te comprendo desde <b>8 dimensiones</b>, razono con la <b>ontología HoloMed</b> y fuentes verificables, y te muestro en qué me baso. No diagnostico ni prescribo; cuando lo necesites, te conecto con el <b>equipo clínico de UNIMED</b>.<br><br>
       ¿En qué puedo ayudarte hoy? <b>Escribe tu pregunta abajo</b> o prueba con un ejemplo:
       <div class="caps-ejemplos">
@@ -843,11 +844,11 @@ footer {
           document.getElementById('caps-messages').appendChild(f);
         }
       } else {
-        addMsg(CAPS_ERRORES[data.error] || 'Lo siento, estoy teniendo dificultades. Contacta con UNIMED en info@unimed-consulting.es', false);
+        addMsg(CAPS_ERRORES[data.error] || 'Lo siento, estoy teniendo dificultades. Contacta con UNIMED en salud@unimed-consulting.es', false);
       }
     } catch (e) {
       typing.remove();
-      addMsg('Lo siento, estoy teniendo dificultades. Contacta con UNIMED en info@unimed-consulting.es', false);
+      addMsg('Lo siento, estoy teniendo dificultades. Contacta con UNIMED en salud@unimed-consulting.es', false);
     }
   }
 </script>
