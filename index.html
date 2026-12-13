@@ -488,6 +488,8 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:.5rem}
 #caps-chat{display:none!important}
 .h-conv[hidden],.h-chips[hidden]{display:none}
 .h-pregunta{scroll-margin-top:110px}
+@media (max-width:900px){#caps-bubble{display:none!important}.contact-details li{overflow-wrap:anywhere}.h-conv{max-height:none}}
+footer a{color:inherit}
 @media (max-width:900px){.h-hero{padding:3rem 1.5rem 4rem}.h-sec{padding:4rem 1.5rem}.h-nodo .h-disco{width:42px;height:42px;font-size:1rem}.h-nodo{transform:translate(-50%,-21px)}.h-nodo .h-nombre{font-size:.7rem}}
 </style>
 </head>
@@ -516,7 +518,7 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:.5rem}
       <form class="h-pregunta" onsubmit="event.preventDefault(); preguntarCAPS(document.getElementById('h-pregunta-input').value);">
         <label for="h-pregunta-input">¿Qué te preocupa hoy?</label>
         <div class="h-pregunta-fila">
-          <input id="h-pregunta-input" type="text" maxlength="800" placeholder="Escribe tu pregunta, con tus palabras…" autocomplete="off">
+          <input id="h-pregunta-input" type="text" maxlength="800" placeholder="Escribe tu pregunta…" autocomplete="off">
           <button type="submit">Preguntar</button>
         </div>
       </form>
@@ -695,8 +697,8 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:.5rem}
       <div class="section-tag">Contacto</div>
       <h2>¿Necesitas hablar con el equipo<br /><em>humano</em> de UNIMED?</h2>
       <p>
-        CAPS Digital está aquí para acompañarte. Pero cuando necesites<br>
-        la valoración de un profesional clínico, el equipo de UNIMED<br>
+        CAPS Digital está aquí para acompañarte. Pero cuando necesites
+        la valoración de un profesional, el equipo de UNIMED
         Consulting está disponible para ti.
       </p>
       <ul class="contact-details">
@@ -710,7 +712,7 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:.5rem}
     <div class="contact-cta">
       <h3>Empieza ahora.<br />Es gratuito.</h3>
       <p>
-        Habla con CAPS Digital ahora mismo. Sin registro, sin coste.<br>
+        Habla con CAPS Digital ahora mismo. Sin registro, sin coste.
         Descubre lo que significa ser comprendido/a en todas tus dimensiones.
       </p>
       <a href="#" onclick="document.getElementById('caps-bubble').click(); return false;" class="btn-primary" style="display:inline-block">
@@ -1003,7 +1005,7 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:.5rem}
       esc.remove();
       hMsg('Lo siento, estoy teniendo dificultades. Contacta con UNIMED en salud@unimed-consulting.es', 'm-b');
     }
-    input.placeholder = 'Escribe otra pregunta o pide que te lo aclare…';
+    input.placeholder = 'Otra pregunta…';
     input.focus({ preventScroll: true });
   }
   (function () {
