@@ -488,6 +488,19 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:.5rem}
 #caps-chat{display:none!important}
 .h-conv[hidden],.h-chips[hidden]{display:none}
 .h-pregunta{scroll-margin-top:110px}
+.h-instalar{display:inline-flex;align-items:center;gap:.55rem;margin-top:.9rem;min-height:44px;padding:0 1.1rem;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:.95rem;cursor:pointer}
+.h-instalar:hover{background:rgba(255,255,255,.08)}
+.h-instalar img{border-radius:6px}
+.inst-fondo{position:fixed;inset:0;background:rgba(5,15,22,.65);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:10000}
+.inst-fondo[hidden]{display:none}
+.inst-caja{background:#fff;color:#1b2a33;border-radius:16px;max-width:420px;width:100%;padding:1.4rem 1.4rem 1.1rem;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.inst-caja h3{margin:0 0 .3rem;font-size:1.15rem;display:flex;align-items:center;gap:.6rem}
+.inst-caja h3 img{border-radius:8px}
+.inst-caja h4{margin:1rem 0 .35rem;font-size:.95rem}
+.inst-caja ol{margin:0;padding-left:1.2rem;line-height:1.55}
+.inst-caja .inst-nota{font-size:.85rem;color:#5E6A72;margin:.9rem 0 0}
+.inst-caja .inst-cerrar{margin-top:1rem;width:100%;min-height:44px;border:0;border-radius:10px;background:var(--teal);color:#fff;font:inherit;font-weight:500;cursor:pointer}
+
 #caps-bubble{display:none!important}
 @media (max-width:900px){.contact-details li{overflow-wrap:anywhere}.h-conv{max-height:none}}
 footer a{color:inherit}
@@ -536,6 +549,7 @@ footer a{color:inherit}
         <button type="button" onclick="preguntarCAPS(this.textContent)">¿Qué preguntas llevo a mi médico por un cansancio que no se va?</button>
       </div>
       <p class="h-nota">Gratis y sin registro · Funciona con inteligencia artificial · No diagnostica ni prescribe</p>
+      <button type="button" id="h-instalar" class="h-instalar" onclick="instalarCAPS()"><img src="/icon-192.png" alt="" width="22" height="22"> Instalar la app en tu móvil</button>
     </div>
     <div class="h-rueda-col">
       <div class="h-rueda" id="h-rueda">
@@ -1059,5 +1073,38 @@ footer a{color:inherit}
   })();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
+<div id="inst-fondo" class="inst-fondo" hidden onclick="if(event.target===this)this.hidden=true">
+  <div class="inst-caja" role="dialog" aria-modal="true" aria-labelledby="inst-titulo">
+    <h3 id="inst-titulo"><img src="/icon-192.png" alt="" width="36" height="36">Instala CAPS Digital</h3>
+    <p class="inst-nota" id="inst-intro" style="margin-top:.2rem">Gratis y sin pasar por ninguna tienda de aplicaciones.</p>
+    <div id="inst-ios">
+      <h4>En iPhone o iPad (Safari)</h4>
+      <ol><li>Toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba ⬆️).</li><li>Elige <b>«Añadir a pantalla de inicio»</b>.</li><li>Toca <b>«Añadir»</b>.</li></ol>
+    </div>
+    <div id="inst-android">
+      <h4>En Android (Chrome)</h4>
+      <ol><li>Toca el menú <b>⋮</b> (arriba a la derecha).</li><li>Elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.</li></ol>
+    </div>
+    <p class="inst-nota" id="inst-pc" hidden>Si estás en un ordenador, abre <b>caps.unimed-consulting.es</b> en tu móvil y sigue estos pasos.</p>
+    <button type="button" class="inst-cerrar" onclick="document.getElementById('inst-fondo').hidden=true">Entendido</button>
+  </div>
+</div>
+<script>
+(function(){
+  var aviso=null, btn=document.getElementById('h-instalar');
+  var instalada=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(instalada&&btn){btn.style.display='none';}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();aviso=e;});
+  window.addEventListener('appinstalled',function(){if(btn)btn.style.display='none';});
+  window.instalarCAPS=function(){
+    if(aviso){aviso.prompt();aviso.userChoice.finally(function(){aviso=null;});return;}
+    var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), android=/Android/.test(ua);
+    document.getElementById('inst-ios').hidden=!(ios||!android&&!ios);
+    document.getElementById('inst-android').hidden=!(android||!android&&!ios);
+    document.getElementById('inst-pc').hidden=(ios||android);
+    document.getElementById('inst-fondo').hidden=false;
+  };
+})();
+</script>
 </body>
 </html>
