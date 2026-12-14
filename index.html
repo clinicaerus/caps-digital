@@ -493,6 +493,12 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:.5rem}
 footer a{color:inherit}
 @media (max-width:900px){.h-hero{padding:3rem 1.5rem 4rem}.h-sec{padding:4rem 1.5rem}.h-nodo .h-disco{width:42px;height:42px;font-size:1rem}.h-nodo{transform:translate(-50%,-21px)}.h-nodo .h-nombre{font-size:.7rem}}
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d1f2d">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CAPS Digital">
 </head>
 <body>
 <!-- AVISO URGENCIAS -->
@@ -1052,5 +1058,6 @@ footer a{color:inherit}
     elegir(1);
   })();
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
 </body>
 </html>
