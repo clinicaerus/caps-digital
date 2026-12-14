@@ -488,7 +488,8 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:.5rem}
 #caps-chat{display:none!important}
 .h-conv[hidden],.h-chips[hidden]{display:none}
 .h-pregunta{scroll-margin-top:110px}
-@media (max-width:900px){#caps-bubble{display:none!important}.contact-details li{overflow-wrap:anywhere}.h-conv{max-height:none}}
+#caps-bubble{display:none!important}
+@media (max-width:900px){.contact-details li{overflow-wrap:anywhere}.h-conv{max-height:none}}
 footer a{color:inherit}
 @media (max-width:900px){.h-hero{padding:3rem 1.5rem 4rem}.h-sec{padding:4rem 1.5rem}.h-nodo .h-disco{width:42px;height:42px;font-size:1rem}.h-nodo{transform:translate(-50%,-21px)}.h-nodo .h-nombre{font-size:.7rem}}
 </style>
@@ -715,7 +716,7 @@ footer a{color:inherit}
         Habla con CAPS Digital ahora mismo. Sin registro, sin coste.
         Descubre lo que significa ser comprendido/a en todas tus dimensiones.
       </p>
-      <a href="#" onclick="document.getElementById('caps-bubble').click(); return false;" class="btn-primary" style="display:inline-block">
+      <a href="#" onclick="abrirChat(); return false;" class="btn-primary" style="display:inline-block">
         Iniciar conversación →
       </a>
       <p style="margin-top:1.5rem; font-size:0.75rem; color:rgba(255,255,255,0.3);">
