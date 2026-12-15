@@ -479,7 +479,7 @@ nav{position:sticky}
 footer{flex-direction:column;align-items:center;text-align:center;gap:.5rem}
 @media (max-width:900px){nav .nav-links{display:flex;gap:0}nav .nav-links li:not(:last-child){display:none}}
 .h-conv{max-width:600px;display:flex;flex-direction:column;gap:.75rem;max-height:60vh;overflow-y:auto;padding:.25rem .25rem .25rem 0}
-.h-conv .m{padding:.8rem 1rem;border-radius:14px;font-size:.95rem;line-height:1.6;white-space:pre-wrap;max-width:92%}
+.h-conv .m{scroll-margin-top:110px;padding:.8rem 1rem;border-radius:14px;font-size:.95rem;line-height:1.6;white-space:pre-wrap;max-width:92%}
 .h-conv .m-u{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:4px}
 .h-conv .m-b{align-self:flex-start;background:#fff;color:#22323C;border-bottom-left-radius:4px}
 .h-conv .m-f{align-self:flex-start;font-size:.8rem;color:#C3CED4;background:none;padding:0 .25rem}
@@ -488,6 +488,7 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:.5rem}
 #caps-chat{display:none!important}
 .h-conv[hidden],.h-chips[hidden]{display:none}
 .h-pregunta{scroll-margin-top:110px}
+.h-conv + .h-pregunta{margin-top:1rem}
 @media (max-width:600px){.h-pregunta-fila{flex-direction:column;align-items:stretch;gap:.5rem}.h-pregunta input{font-size:1.05rem;padding:.7rem 0;border-bottom:1px solid #e3e8eb}.h-pregunta button{width:100%;min-height:46px}}
 .h-instalar{display:inline-flex;align-items:center;gap:.55rem;margin-top:.9rem;min-height:44px;padding:0 1.1rem;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:.95rem;cursor:pointer}
 .h-instalar:hover{background:rgba(255,255,255,.08)}
@@ -996,8 +997,10 @@ footer a{color:inherit}
     if (!texto) { abrirChat(); return; }
     input.value = '';
     document.getElementById('h-chips').hidden = true;
-    input.closest('form').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    hMsg(texto, 'm-u');
+    const form = input.closest('form'), conv = document.getElementById('h-conversacion');
+    if (form.previousElementSibling !== conv) { conv.after(form); form.querySelector('label').textContent = 'Tu respuesta o una nueva pregunta'; }
+    const mu = hMsg(texto, 'm-u');
+    mu.scrollIntoView({ behavior: 'smooth', block: 'start' });
     const esc = hMsg('CAPS Digital está pensando…', 'm-esc');
     try {
       const res = await fetch(CAPS_ESENCIAL_URL, {
@@ -1008,7 +1011,7 @@ footer a{color:inherit}
       const data = await res.json();
       esc.remove();
       if (res.ok && data.reply) {
-        hMsg(data.reply.replace(/^#{1,6}\s*/gm, '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/^---+$/gm, '').replace(/\n{3,}/g, '\n\n').trim(), 'm-b');
+        var mb = hMsg(data.reply.replace(/^#{1,6}\s*/gm, '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/^---+$/gm, '').replace(/\n{3,}/g, '\n\n').trim(), 'm-b');
         capsTurnos.push({ p: texto, r: data.reply });
         if (Array.isArray(data.fuentes) && data.fuentes.length) {
           const f = hMsg('', 'm-f');
@@ -1027,8 +1030,10 @@ footer a{color:inherit}
       esc.remove();
       hMsg('Lo siento, estoy teniendo dificultades. Contacta con UNIMED en salud@unimed-consulting.es', 'm-b');
     }
-    input.placeholder = 'Otra pregunta…';
-    input.focus({ preventScroll: true });
+    input.placeholder = 'Responde o haz otra pregunta…';
+    const ult = typeof mb !== 'undefined' ? mb : conv.lastElementChild;
+    if (ult) ult.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!window.matchMedia('(pointer: coarse)').matches) input.focus({ preventScroll: true });
   }
   (function () {
     const D = [
