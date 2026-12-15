@@ -488,7 +488,7 @@ footer{flex-direction:column;align-items:center;text-align:center;gap:.5rem}
 #caps-chat{display:none!important}
 .h-conv[hidden],.h-chips[hidden]{display:none}
 .h-pregunta{scroll-margin-top:110px}
-.h-conv + .h-pregunta{margin-top:1rem}
+.h-conv + .h-pregunta{margin-top:1rem;position:sticky;bottom:10px;z-index:5;box-shadow:0 -6px 24px rgba(0,0,0,.35)}
 @media (max-width:600px){.h-pregunta-fila{flex-direction:column;align-items:stretch;gap:.5rem}.h-pregunta input{font-size:1.05rem;padding:.7rem 0;border-bottom:1px solid #e3e8eb}.h-pregunta button{width:100%;min-height:46px}}
 .h-instalar{display:inline-flex;align-items:center;gap:.55rem;margin-top:.9rem;min-height:44px;padding:0 1.1rem;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:.95rem;cursor:pointer}
 .h-instalar:hover{background:rgba(255,255,255,.08)}
@@ -998,7 +998,7 @@ footer a{color:inherit}
     input.value = '';
     document.getElementById('h-chips').hidden = true;
     const form = input.closest('form'), conv = document.getElementById('h-conversacion');
-    if (form.previousElementSibling !== conv) { conv.after(form); form.querySelector('label').textContent = 'Tu respuesta o una nueva pregunta'; }
+    if (form.previousElementSibling !== conv) { conv.after(form); form.querySelector('label').textContent = 'Tu respuesta o una nueva pregunta'; form.querySelector('button[type=submit]').textContent = 'Enviar'; }
     const mu = hMsg(texto, 'm-u');
     mu.scrollIntoView({ behavior: 'smooth', block: 'start' });
     const esc = hMsg('CAPS Digital está pensando…', 'm-esc');
